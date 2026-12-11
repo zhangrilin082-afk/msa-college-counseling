@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>升学指导中心 · 探月学校 Moonshot Academy</title>
+<meta name="description" content="探月学校升学指导中心：升学资料库与 AI 升学助手，面向学生与家长。">
+<link rel="icon" href="assets/logo-mark.png">
+<style>
+/* ========== 设计变量 ========== */
+:root{
+  --paper:#FBFAF6;
+  --card:#FFFFFF;
+  --ink:#1D1B18;
+  --ink-2:#55504A;
+  --ink-3:#8A837A;
+  --line:#E7E2D8;
+  --line-strong:#D8D2C4;
+  --red:#D8232A;
+  --brown:#6B3B1E;
+  --blue:#A9CBEA;
+  --green:#E9F4E3;
+  --green-line:#C3DDB6;
+  --lav:#E9EDF8;
+  --lav-line:#C9D3EC;
+  --yellow:#FCF6D7;
+  --yellow-line:#EBDFA6;
+  --pink:#FBEAE8;
+  --radius:18px;
+  --radius-sm:12px;
+  --shadow:0 1px 2px rgba(29,27,24,.04), 0 8px 24px rgba(29,27,24,.06);
+  --shadow-lift:0 2px 4px rgba(29,27,24,.05), 0 14px 34px rgba(29,27,24,.10);
+  --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font);
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.7;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;font-size:inherit}
+input,select{font-family:inherit;font-size:inherit;color:inherit}
+::selection{background:var(--yellow)}
+h1,h2,h3,h4{line-height:1.25;letter-spacing:-.02em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+@media (max-width:640px){.wrap{padding:0 18px}}
+
+/* ========== 顶部导航 ========== */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(251,250,246,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;gap:20px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand img{height:38px;width:auto;mix-blend-mode:multiply}
+.brand .brand-name{display:flex;flex-direction:column;line-height:1.25}
+.brand .brand-name b{font-size:15px;letter-spacing:.02em}
+.brand .brand-name span{font-size:11px;color:var(--ink-3);letter-spacing:.14em}
+.nav-links{display:flex;gap:4px;margin-left:8px}
+.nav-links a{
+  display:flex;align-items:center;gap:7px;
+  padding:9px 14px;border-radius:999px;
+  font-size:15px;color:var(--ink-2);
+  transition:background .18s,color .18s;
+  white-space:nowrap;
+}
+.nav-links a svg{width:17px;height:17px;flex-shrink:0}
+.nav-links a:hover{background:#F1EDE4;color:var(--ink)}
+.nav-links a.active{background:var(--ink);color:#fff}
+@media (max-width:640px){
+  .nav-links a span{display:none}
+  .nav-links a{padding:9px 11px}
+}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+
+/* 年级切换 */
+.grade-toggle{
+  display:inline-flex;align-items:center;
+  background:var(--card);
+  border:1.5px solid var(--ink);
+  border-radius:999px;padding:3px;
+  flex-shrink:0;
+}
+.grade-toggle button{
+  padding:6px 14px;border-radius:999px;
+  font-size:13px;font-weight:600;color:var(--ink-2);
+  transition:background .18s,color .18s;
+  white-space:nowrap;
+}
+.grade-toggle button.on{background:var(--ink);color:#fff}
+.grade-toggle button:not(.on):hover{color:var(--ink)}
+
+/* ========== 通用组件 ========== */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12.5px;font-weight:600;letter-spacing:.18em;
+  color:var(--ink-3);text-transform:uppercase;
+}
+.eyebrow::before{content:"";width:22px;height:1.5px;background:var(--red)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 22px;border-radius:999px;
+  font-size:15px;font-weight:600;
+  transition:transform .15s,box-shadow .15s,background .18s;
+}
+.btn:active{transform:scale(.98)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#000;box-shadow:var(--shadow-lift)}
+.btn-ghost{background:transparent;border:1.5px solid var(--line-strong);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 11px;border-radius:999px;
+  font-size:12.5px;font-weight:500;
+  background:#F3EFE7;color:var(--ink-2);
+}
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;
+  font-size:14px;opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:200;
+  box-shadow:var(--shadow-lift);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ========== 主页 ========== */
+.hero{padding-block:56px 8px}
+@media (max-width:640px){.hero{padding-block:34px 4px}}
+.hero-grid{display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:center}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr;gap:8px}}
+.hero h1{font-size:clamp(34px,5vw,54px);font-weight:800;margin:14px 0 16px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p.lead{font-size:17px;color:var(--ink-2);max-width:560px}
+.hero-mark{display:flex;justify-content:center}
+.hero-mark img{width:230px;mix-blend-mode:multiply;filter:drop-shadow(0 18px 30px rgba(107,59,30,.14));animation:spin 60s linear infinite}
+@media (prefers-reduced-motion:reduce){.hero-mark img{animation:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:860px){.hero-mark{display:none}}
+
+.grade-row{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  margin:26px 0 0;
+}
+.grade-row .label{font-size:14px;color:var(--ink-3)}
+
+.askbar{
+  display:flex;gap:8px;align-items:center;
+  background:var(--card);
+  border:1.5px solid var(--ink);
+  border-radius:16px;padding:7px 7px 7px 16px;
+  margin:22px 0 0;
+  box-shadow:var(--shadow);
+}
+.askbar input{
+  flex:1;border:none;outline:none;background:transparent;
+  font-size:15.5px;min-width:0;
+}
+.askbar input::placeholder{color:var(--ink-3)}
+.askbar button{
+  padding:10px 20px;border-radius:11px;
+  background:var(--ink);color:#fff;font-weight:600;font-size:14.5px;
+  transition:background .18s;
+}
+.askbar button:hover{background:#000}
+
+section.block{padding:40px 0 0}
+@media (max-width:640px){section.block{padding:30px 0 0}}
+.block-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:16px}
+.block-head h2{font-size:24px;font-weight:700}
+.block-head .more{font-size:14px;color:var(--ink-3);display:inline-flex;align-items:center;gap:4px}
+.block-head .more:hover{color:var(--ink)}
+
+/* 现在该做什么 */
+.now-card{
+  border-radius:22px;padding:26px 26px 24px;
+  border:1.5px solid var(--green-line);
+  background:var(--green);
+  position:relative;overflow:hidden;
+}
+.now-card h3{font-size:19px;margin-bottom:4px}
+.now-card .sub{font-size:13.5px;color:var(--ink-2);margin-bottom:18px}
+.topic-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:860px){.topic-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.topic-grid{grid-template-columns:1fr 1fr;gap:9px}}
+.topic{
+  background:var(--card);
+  border:1.5px solid var(--line-strong);
+  border-radius:14px;
+  padding:15px 14px;
+  display:flex;flex-direction:column;gap:4px;
+  transition:transform .16s,box-shadow .16s,border-color .16s;
+  text-align:left;
+}
+.topic:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift);border-color:var(--ink)}
+.topic b{font-size:15px}
+.topic span{font-size:12.5px;color:var(--ink-3);line-height:1.5}
+.topic .arrow{margin-top:auto;padding-top:8px;font-size:13px;color:var(--red);font-weight:600}
+
+/* 时间线 */
+.tl-wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:860px){.tl-wrap{grid-template-columns:1fr}}
+.tl-col h4{
+  font-size:13px;font-weight:700;letter-spacing:.08em;
+  color:var(--ink-3);margin-bottom:12px;
+  display:flex;align-items:center;gap:8px;
+}
+.tl-col h4::after{content:"";flex:1;height:1px;background:var(--green-line)}
+.tl{position:relative;padding-left:18px}
+.tl::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--green-line);border-radius:2px}
+.tl-item{position:relative;padding:0 0 14px 12px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{
+  content:"";position:absolute;left:-17px;top:7px;
+  width:10px;height:10px;border-radius:50%;
+  background:var(--card);border:2.5px solid var(--red);
+}
+.tl-item.alt::before{border-color:var(--brown)}
+.tl-item .m{font-size:12px;font-weight:700;color:var(--red);letter-spacing:.04em}
+.tl-item.alt .m{color:var(--brown)}
+.tl-item b{display:block;font-size:14.5px;line-height:1.4}
+.tl-item span{font-size:12.5px;color:var(--ink-3);line-height:1.5;display:block}
+.tl-note{font-size:12px;color:var(--ink-3);margin-top:14px}
+
+/* 推荐内容 */
+.rec-card{
+  border-radius:22px;padding:26px;
+  border:1.5px solid var(--lav-line);
+  background:var(--lav);
+}
+.rec-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:860px){.rec-list{grid-template-columns:1fr}}
+.rec-item{
+  background:var(--yellow);
+  border:1.5px solid var(--yellow-line);
+  border-radius:14px;padding:16px 16px 14px;
+  display:flex;flex-direction:column;gap:8px;
+  transition:transform .16s,box-shadow .16s;
+}
+.rec-item:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+.rec-item .cat{font-size:11.5px;color:var(--ink-3);letter-spacing:.04em}
+.rec-item b{font-size:15.5px;line-height:1.4}
+.rec-item .go{font-size:13px;color:var(--red);font-weight:600;margin-top:auto}
+
+/* 联系条 */
+.contact-strip{
+  margin:44px 0 0;padding:26px;
+  display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;
+}
+.contact-strip .txt b{font-size:16px}
+.contact-strip .txt p{font-size:13.5px;color:var(--ink-2);margin-top:2px}
+.contact-mails{display:flex;gap:10px;flex-wrap:wrap}
+.mail-chip{
+  display:inline-flex;flex-direction:column;gap:1px;
+  background:#F5F1E8;border:1px solid var(--line);
+  border-radius:12px;padding:9px 14px;
+  font-size:12.5px;color:var(--ink-2);
+  transition:border-color .15s;
+}
+.mail-chip:hover{border-color:var(--ink)}
+.mail-chip b{font-size:13px;color:var(--ink)}
+
+/* ========== 资料库 ========== */
+.page-head{padding-block:40px 24px}
+@media (max-width:640px){.page-head{padding-block:26px 18px}}
+.page-head h1{font-size:clamp(28px,4vw,40px);font-weight:800;margin:10px 0 8px}
+.page-head p{color:var(--ink-2);max-width:640px;font-size:15.5px}
+
+.lib-layout{display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:start;padding-bottom:60px}
+@media (max-width:900px){.lib-layout{grid-template-columns:1fr;gap:16px}}
+.lib-side{
+  position:sticky;top:88px;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px;box-shadow:var(--shadow);
+}
+@media (max-width:900px){.lib-side{position:static}}
+.lib-side .side-title{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--ink-3);padding:4px 8px 10px}
+.tree-item{display:flex;align-items:center;gap:2px;border-radius:9px}
+.tree-item.row:hover{background:#F5F1E8}
+.tree-toggle{
+  width:26px;height:30px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--ink-3);border-radius:7px;
+  transition:transform .18s;
+}
+.tree-toggle svg{width:12px;height:12px;transition:transform .18s}
+.tree-toggle.open svg{transform:rotate(90deg)}
+.tree-label{
+  flex:1;display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:7px 8px 7px 2px;font-size:14px;color:var(--ink-2);text-align:left;
+  border-radius:8px;line-height:1.35;
+}
+.tree-label:hover{color:var(--ink)}
+.tree-label.on{color:var(--ink);font-weight:700;background:#F3EEE3}
+.tree-label .cnt{font-size:11.5px;color:var(--ink-3);font-weight:400}
+.tree-children{margin-left:14px;border-left:1px solid var(--line);padding-left:4px;display:none}
+.tree-children.open{display:block}
+
+.lib-main{min-width:0}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--ink-3);margin-bottom:14px}
+.crumbs a:hover{color:var(--ink);text-decoration:underline}
+.crumbs .sep{color:var(--line-strong)}
+.lib-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.searchbox{
+  flex:1;min-width:220px;display:flex;align-items:center;gap:9px;
+  background:var(--card);border:1.5px solid var(--line-strong);
+  border-radius:999px;padding:10px 16px;
+  transition:border-color .15s;
+}
+.searchbox:focus-within{border-color:var(--ink)}
+.searchbox svg{width:16px;height:16px;color:var(--ink-3);flex-shrink:0}
+.searchbox input{border:none;outline:none;background:transparent;flex:1;font-size:14.5px;min-width:0}
+.result-count{font-size:13px;color:var(--ink-3)}
+
+.entry-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.entry-grid{grid-template-columns:1fr}}
+.entry-card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:18px;display:flex;flex-direction:column;gap:9px;
+  transition:transform .16s,box-shadow .16s,border-color .16s;
+}
+.entry-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift);border-color:var(--line-strong)}
+.entry-card .cat{font-size:12px;color:var(--ink-3)}
+.entry-card b{font-size:16.5px;line-height:1.4}
+.entry-card p{font-size:13.5px;color:var(--ink-2);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.entry-card .foot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:4px;flex-wrap:wrap}
+.entry-card .foot .upd{font-size:12px;color:var(--ink-3);margin-left:auto}
+.empty-tip{
+  padding:40px 20px;text-align:center;color:var(--ink-3);
+  border:1.5px dashed var(--line-strong);border-radius:16px;font-size:14.5px;
+}
+
+/* 条目详情 */
+.entry{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px 36px;box-shadow:var(--shadow)}
+@media (max-width:640px){.entry{padding:24px 20px}}
+.entry h1{font-size:clamp(24px,3.4vw,32px);margin:8px 0 14px}
+.entry-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.entry-body{font-size:15.5px;color:var(--ink-2)}
+.entry-body p{margin:0 0 14px}
+.entry-body ul,.entry-body ol{margin:0 0 14px;padding-left:22px}
+.entry-body li{margin-bottom:6px}
+.entry-body h3{font-size:17px;color:var(--ink);margin:22px 0 10px}
+.entry-body strong{color:var(--ink)}
+.entry-media{margin:0 0 18px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.entry-media img,.entry-media video{width:100%;display:block}
+.entry-media figcaption{font-size:12.5px;color:var(--ink-3);padding:8px 12px;background:#FAF8F2}
+.entry-cta{
+  margin-top:28px;padding:20px;border-radius:16px;
+  background:var(--yellow);border:1.5px solid var(--yellow-line);
+  display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap;
+}
+.entry-cta p{font-size:14px;color:var(--ink-2)}
+.entry-cta b{color:var(--ink)}
+.related{margin-top:26px}
+.related h3{font-size:15px;margin-bottom:10px}
+.related a{display:block;padding:11px 14px;border-radius:10px;font-size:14px;color:var(--ink-2);border:1px solid var(--line);margin-bottom:8px;background:#FDFCF8}
+.related a:hover{border-color:var(--ink);color:var(--ink)}
+
+/* ========== 升学助手 ========== */
+.agent-layout{display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:start;padding-bottom:56px}
+@media (max-width:900px){.agent-layout{grid-template-columns:1fr}}
+.chat-shell{
+  background:var(--card);border:1px solid var(--line);border-radius:22px;
+  box-shadow:var(--shadow);overflow:hidden;
+  display:flex;flex-direction:column;height:min(680px,calc(100vh - 150px));
+  min-height:480px;
+}
+.chat-head{
+  padding:16px 22px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:12px;background:#FDFCF8;
+}
+.chat-head img{width:34px;height:34px}
+.chat-head .t b{display:block;font-size:15px}
+.chat-head .t span{font-size:12px;color:var(--ink-3)}
+.demo-badge{
+  margin-left:auto;font-size:11.5px;color:var(--ink-3);
+  border:1px solid var(--line-strong);border-radius:999px;padding:3px 10px;
+}
+.chat-body{flex:1;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:16px}
+.msg{display:flex;gap:10px;max-width:88%}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.msg .avatar{width:30px;height:30px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:2px}
+.msg.bot .avatar{background:var(--yellow);border:1px solid var(--yellow-line)}
+.msg.user .avatar{background:var(--ink);color:#fff}
+.bubble{border-radius:16px;padding:12px 16px;font-size:14.5px;line-height:1.65}
+.msg.bot .bubble{background:#F7F4EC;border:1px solid var(--line);border-top-left-radius:6px}
+.msg.user .bubble{background:var(--ink);color:#fff;border-top-right-radius:6px}
+.bubble p{margin:0 0 8px}
+.bubble p:last-child{margin-bottom:0}
+.bubble ul{margin:4px 0 10px;padding-left:18px}
+.bubble li{margin-bottom:4px}
+.bubble .src-title{font-weight:600;color:var(--ink)}
+.src-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.src-chip{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:12px;font-weight:600;color:var(--brown);
+  background:#fff;border:1px solid var(--line-strong);
+  padding:5px 10px;border-radius:999px;
+  transition:border-color .15s,background .15s;
+}
+.src-chip:hover{border-color:var(--brown);background:#FBF5EE}
+.time-note{
+  margin-top:10px;padding:10px 12px;border-radius:10px;
+  background:var(--pink);border:1px solid #F2CFC9;
+  font-size:12.5px;color:#8C3A32;line-height:1.6;
+}
+.fb-row{display:flex;align-items:center;gap:8px;margin-top:9px}
+.fb-row span{font-size:12px;color:var(--ink-3)}
+.fb-btn{
+  font-size:12.5px;padding:4px 11px;border-radius:999px;
+  border:1px solid var(--line-strong);color:var(--ink-2);
+  transition:all .15s;background:#fff;
+}
+.fb-btn:hover{border-color:var(--ink)}
+.fb-btn.done{background:var(--ink);color:#fff;border-color:var(--ink)}
+.typing{display:inline-flex;gap:4px;padding:6px 2px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--ink-3);animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}
+.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+
+.empty-chat{margin:auto;text-align:center;padding:20px}
+.empty-chat img{width:76px;margin:0 auto 14px}
+.empty-chat h3{font-size:18px;margin-bottom:6px}
+.empty-chat p{font-size:13.5px;color:var(--ink-3);margin-bottom:18px}
+.rec-qs{display:flex;flex-direction:column;gap:9px;max-width:440px;margin:0 auto}
+.rec-q{
+  text-align:left;background:#FDFCF8;border:1.5px solid var(--line);
+  border-radius:12px;padding:11px 16px;font-size:14px;color:var(--ink-2);
+  transition:border-color .15s,transform .15s;
+}
+.rec-q:hover{border-color:var(--ink);color:var(--ink);transform:translateY(-1px)}
+
+.chat-input{
+  border-top:1px solid var(--line);padding:14px 16px;
+  display:flex;gap:10px;align-items:flex-end;background:#FDFCF8;
+}
+.chat-input textarea{
+  flex:1;resize:none;border:1.5px solid var(--line-strong);border-radius:14px;
+  padding:11px 14px;font-size:14.5px;line-height:1.5;outline:none;
+  background:#fff;max-height:120px;min-height:46px;
+  transition:border-color .15s;
+}
+.chat-input textarea:focus{border-color:var(--ink)}
+.chat-input button{
+  width:46px;height:46px;border-radius:14px;flex-shrink:0;
+  background:var(--ink);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .18s,transform .1s;
+}
+.chat-input button:hover{background:#000}
+.chat-input button:active{transform:scale(.95)}
+.chat-input button:disabled{background:var(--line-strong);cursor:not-allowed}
+.chat-disclaimer{font-size:11.5px;color:var(--ink-3);padding:0 16px 12px;background:#FDFCF8}
+
+/* 设置面板 */
+.agent-side{position:sticky;top:88px;display:flex;flex-direction:column;gap:14px}
+@media (max-width:900px){.agent-side{position:static}}
+.setting-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.setting-card h3{font-size:15px;margin-bottom:4px}
+.setting-card .hint{font-size:12.5px;color:var(--ink-3);margin-bottom:14px}
+.field{margin-bottom:14px}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+.field select{
+  width:100%;padding:10px 12px;border-radius:11px;
+  border:1.5px solid var(--line-strong);background:#fff;outline:none;
+  font-size:14px;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238A837A' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;
+}
+.field select:focus{border-color:var(--ink)}
+.contact-mini{font-size:12.5px;color:var(--ink-2);line-height:1.7}
+.contact-mini b{color:var(--ink)}
+.contact-mini a{color:var(--brown);text-decoration:underline;text-underline-offset:2px}
+
+/* ========== 页脚 ========== */
+footer{border-top:1px solid var(--line);margin-top:56px;padding:36px 0 44px;background:#F7F4EC}
+.foot-grid{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;justify-content:space-between}
+.foot-brand{display:flex;gap:14px;align-items:center}
+.foot-brand img{width:52px}
+.foot-brand .t b{display:block;font-size:14px}
+.foot-brand .t span{font-size:11.5px;color:var(--ink-3);letter-spacing:.1em}
+.foot-note{font-size:12.5px;color:var(--ink-3);max-width:520px;line-height:1.7}
+.foot-note b{color:var(--ink-2)}
+
+/* ========== 动效 ========== */
+.view{animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 顶部导航 ===== -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#/">
+      <img src="assets/logo-mark.png" alt="探月学校 Moonshot Academy">
+      <span class="brand-name"><b>探月学校</b><span>升学指导中心</span></span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#/" data-nav="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+        <span>主页</span>
+      </a>
+      <a href="#/agent" data-nav="agent">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/></svg>
+        <span>升学助手</span>
+      </a>
+      <a href="#/library" data-nav="library">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2Z"/><path d="M4 17a2 2 0 0 1 2-2h13"/></svg>
+        <span>资料库</span>
+      </a>
+    </nav>
+    <div class="nav-right">
+      <div class="grade-toggle" role="group" aria-label="选择学段">
+        <button type="button" data-band="g9">G9/G10</button>
+        <button type="button" data-band="g11">G11/G12</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img src="assets/logo-mark.png" alt="">
+      <div class="t">
+        <b>探月学校 · 升学指导中心</b>
+        <span>MOONSHOT ACADEMY</span>
+      </div>
+    </div>
+    <p class="foot-note">
+      本站面向探月学校学生与家长，无需登录，<b>不收集任何个人信息</b>。资料库内容仅可由升学中心指定老师编辑维护。
+      涉及截止日期、费用与政策的信息具有时效性，请以院校官方发布为准。<br>
+      9 年级联络人 Elena 刘妮讴 · 11 年级联络人 Vivi 王玮玮 · 12 年级请联系你的升学老师。
+    </p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   探月学校升学指导中心网站
+   ---------------------------------------------------------------------
+   老师维护指南：
+   1. 资料库内容都在下方「LIBRARY 数据」里，按格式新增/修改条目即可；
+   2. AI 助手默认是「演示版」（基于资料库本地检索），把 AI_CONFIG.mode
+      改成 'api' 并填入 baseUrl / apiKey / model 即可切换到真实大模型；
+   3. 页面路由：#/（主页） #/agent（升学助手） #/library（资料库）
+   ===================================================================== */
+
+/* ========== AI 接入配置（学校后续填写） ========== */
+const AI_CONFIG = {
+  mode: 'demo',            // 'demo' 演示版 | 'api' 真实接口
+  baseUrl: '',             // 例如 'https://api.openai.com/v1'（OpenAI 兼容接口）
+  apiKey: '',              // 学校提供的 API Key
+  model: ''                // 例如 'gpt-4o-mini'
+};
+
+/* ========== 学段与联络人 ========== */
+const BAND_GRADES = { g9: [9, 10], g11: [11, 12] };
+const CONTACTS = {
+  g9:  { name: 'Elena 刘妮讴', role: '9 年级升学联络人', mail: 'elenaliu@moonshotacademy.cn' },
+  g11: { name: 'Vivi 王玮玮',  role: '11 年级升学联络人', mail: 'viviwangwang@moonshotacademy.cn' },
+  g12: { name: '你的升学老师', role: '12 年级', mail: '' }
+};
+
+const REGIONS = ['美国','加拿大','英国','荷兰','德国','欧洲其他国家','澳大利亚','新西兰','香港','日本','韩国','新加坡'];
+
+/* ========== 资料库分类树 ========== */
+const CATS = [
+  { name: '升学全景路径与节奏' },
+  { name: '大学类型与选校', children: [
+    { name: '各国大学教育体系与申请介绍' },
+    { name: '各国家/地区升学体系和要求', children: [
+      { name: '北美', children: [{ name: '美国' }, { name: '加拿大' }] },
+      { name: '欧洲', children: [{ name: '英国' }, { name: '荷兰' }, { name: '德国' }, { name: '欧洲其他国家' }] },
+      { name: '澳洲', children: [{ name: '澳大利亚' }, { name: '新西兰' }] },
+      { name: '亚洲', children: [{ name: '香港' }, { name: '日本' }, { name: '韩国' }, { name: '新加坡' }] }
+    ]}
+  ]},
+  { name: '语言和学术准备（GPA·AP·SAT）' },
+  { name: '专业探索' },
+  { name: '成长与活动（活动·夏校·竞赛）' },
+  { name: '家长篇' },
+  { name: '升学Q&A' },
+  { name: '26-27 MSA 申请指南' }
+];
+
+/* =====================================================================
+   LIBRARY 数据（示例内容，待升学中心审核替换）
+   新增条目字段说明：
+   id          唯一英文标识
+   path        分类路径（与上面 CATS 对应，从一级开始写）
+   title       标题
+   grades      适配年级，如 [9,10] 或 [11,12]
+   regions     适配国家/地区，['通用'] 表示不限
+   updated     资料更新日期
+   timeSensitive  true = 含截止日期/费用/政策等时效信息
+   summary     一句话摘要
+   points      AI 助手回答时使用的要点（2–4 条）
+   tags        搜索关键词
+   body        正文 HTML（支持 p / h3 / ul / ol / 图片 video）
+   media       可选 {type:'image'|'video', src, caption}
+   ===================================================================== */
+const LIBRARY = [
+  {
+    id: 'overview-path',
+    path: ['升学全景路径与节奏'],
+    title: 'G9–G12 升学全景路径与节奏',
+    grades: [9, 10, 11, 12],
+    regions: ['通用'],
+    updated: '2026-12-01',
+    timeSensitive: false,
+    summary: '一张图看懂高中四年每个阶段的重心：探索、积累、聚焦、申请。',
+    points: [
+      'G9–G10 的重心是探索与积累：适应高中学习、保持 GPA、尝试活动与兴趣方向。',
+      'G11 的重心是聚焦：确定目标国家与专业方向、完成标化、打磨文书初稿。',
+      'G12 的重心是申请：按时间线提交申请、跟进材料、确认入读。'
+    ],
+    tags: ['升学路径','四年规划','节奏','时间线','规划'],
+    body: `
+      <p>升学不是 12 年级才开始的冲刺，而是一条贯穿四年的路径。每个阶段有不同的重心，提前了解节奏，可以少走很多弯路。</p>
+      <h3>G9：适应与探索</h3>
+      <p>第一年的重点是适应高中的学习方式，建立稳定的学习习惯，同时广泛尝试社团、运动、艺术与公益类活动。这个阶段不需要急着"定方向"，多试才知道自己喜欢什么。</p>
+      <h3>G10：积累与试探</h3>
+      <p>在保持课内成绩的同时，开始有选择地深入 1–2 个兴趣领域；可以开始了解不同国家的大学体系，为 11 年级的选课与标化安排做准备。</p>
+      <h3>G11：聚焦与准备</h3>
+      <p>这是最关键的一年：确定目标国家与专业方向、完成必要的标化考试、梳理活动列表、开始文书构思。下学期的每一步都直接影响申请季的节奏。</p>
+      <h3>G12：申请与决策</h3>
+      <p>按照申请时间线提交材料、面试与补充材料，收到结果后综合考虑学术、费用与未来发展做最终决定。</p>
+    `
+  },
+  {
+    id: 'timeline-26-27',
+    path: ['26-27 MSA 申请指南'],
+    title: '26-27 申请指南：11–12 年级申请时间线',
+    grades: [11, 12],
+    regions: ['通用'],
+    updated: '2026-12-01',
+    timeSensitive: true,
+    summary: '从 G11 上学期到 G12 下学期的关键节点：沟通、文书、标化、提交与放榜。',
+    points: [
+      'G11 上学期（1–9 月）：与升学指导沟通、回顾活动、打磨文书、探究大学与专业、确定目标名单。',
+      'G12 上学期（10–12 月）：ED/EA 截止、提交大学申请与语言成绩、部分早申结果公布。',
+      'G12 下学期（1–5 月）：常规批截止、结果陆续公布、确认入读并办理后续手续。'
+    ],
+    tags: ['申请指南','时间线','26-27','ED','EA','截止日期','申请季'],
+    body: `
+      <p>以下是 2026–27 申请季的参考时间线，适用于 G11 至 G12 的学习者。具体截止日期每年可能调整，请以院校官网与升学中心当年通知为准。</p>
+      <h3>G11 上学期</h3>
+      <ul>
+        <li><strong>1 月</strong>：与升学指导一对一沟通，梳理目标与初步选校清单。</li>
+        <li><strong>3 月</strong>：回顾 9–10 年级活动，整理活动列表素材。</li>
+        <li><strong>4 月</strong>：主文书开始打磨，完成初稿。</li>
+        <li><strong>5 月</strong>：探究大学与专业，完成申请相关材料的准备。</li>
+        <li><strong>6 月</strong>：确定 Prepare Target（目标院校名单）。</li>
+        <li><strong>7 月</strong>：暑期安排（院校补录 / 背景提升活动）。</li>
+        <li><strong>8 月</strong>：申请通道开启，注册申请系统账号。</li>
+      </ul>
+      <h3>G12 上学期</h3>
+      <ul>
+        <li><strong>10 月</strong>：ED / EA 提前批截止（以各校官网为准）。</li>
+        <li><strong>11 月</strong>：提交大学申请与语言成绩。</li>
+        <li><strong>12 月</strong>：部分早申结果公布（Mid December）。</li>
+      </ul>
+      <h3>G12 下学期</h3>
+      <ul>
+        <li><strong>1 月</strong>：常规批（RD）集中截止。</li>
+        <li><strong>3 月</strong>：常规批结果陆续公布（Late March）。</li>
+        <li><strong>5 月</strong>：确认入读，办理签证、住宿等后续手续。</li>
+      </ul>
+    `
+  },
+  {
+    id: 'us-system',
+    path: ['大学类型与选校', '各国大学教育体系与申请介绍'],
+    title: '美国：美本申请体系介绍',
+    grades: [9, 10, 11, 12],
+    regions: ['美国'],
+    updated: '2026-12-01',
+    timeSensitive: true,
+    summary: 'Common App、Holistic Review（整体评估）与美本申请的各个组成部分。',
+    points: [
+      '美本申请通常通过 Common App 等系统提交，材料包括成绩单、标化（政策因校而异）、文书、活动列表与推荐信。',
+      '美国大学普遍采用 Holistic Review（整体评估），成绩之外也会看活动、文书与推荐信呈现出的个人特质。',
+      '申请批次分为 ED（提前决定，具有约束力）、EA（提前行动，不具约束力）与 RD（常规申请）。'
+    ],
+    tags: ['美国','美本','Common App','Holistic Review','ED','EA','RD','申请'],
+    body: `
+      <p>美国本科申请是一个"多材料、看整体"的体系。大多数学校通过 Common App 或 Coalition 系统提交申请，也有部分学校使用自己的申请系统。</p>
+      <h3>申请材料包含什么？</h3>
+      <ul>
+        <li><strong>成绩单与 GPA</strong>：9–12 年级的在校成绩是最重要的学术指标之一。</li>
+        <li><strong>标化考试</strong>：SAT / ACT，近年多数学校实行 Test-Optional 政策，但是否提交需结合自身情况与目标院校策略。</li>
+        <li><strong>文书</strong>：主文书（Personal Essay）+ 各校补充文书（Supplemental Essays）。</li>
+        <li><strong>活动列表</strong>：最多填写 10 项活动，重质量而非数量。</li>
+        <li><strong>推荐信</strong>：通常来自升学指导与 11、12 年级的学科老师。</li>
+      </ul>
+      <h3>ED / EA / RD 的区别</h3>
+      <p>ED（Early Decision）具有约束力，被录取后必须入读，适合目标明确的申请者；EA（Early Action）不具约束力；RD（Regular Decision）是常规批次。各批次的截止日期与放榜时间请以院校官网为准。</p>
+    `
+  },
+  {
+    id: 'us-stonybrook',
+    path: ['大学类型与选校', '各国家/地区升学体系和要求', '北美', '美国'],
+    title: '美国 · 石溪大学（Stony Brook）申请介绍',
+    grades: [11, 12],
+    regions: ['美国'],
+    updated: '2026-12-01',
+    timeSensitive: true,
+    summary: '石溪大学的基本情况、申请要点与材料清单。',
+    points: [
+      '石溪大学（Stony Brook University）是纽约州立大学系统的旗舰公立研究型大学，以理工科见长。',
+      '申请需提交成绩单、文书等材料；标化政策与截止日期以学校官网当年说明为准。',
+      '公立大学费用相对友好，但国际学生仍需单独确认奖学金与费用明细。'
+    ],
+    tags: ['美国','石溪','Stony Brook','公立大学','申请要求'],
+    body: `
+      <p>石溪大学是纽约州立大学系统中的公立研究型大学，位于纽约长岛，在物理、数学、计算机与工程等领域有较强的研究实力。</p>
+      <h3>申请要点</h3>
+      <ul>
+        <li>通过 Common App 或 SUNY 申请系统提交。</li>
+        <li>需提交高中成绩单、文书与推荐材料；标化考试政策每年可能调整，请查阅学校官网的 International Admissions 页面。</li>
+        <li>国际申请者通常需要提供英语语言成绩（如 TOEFL / IELTS / Duolingo），具体分数要求以官网为准。</li>
+      </ul>
+      <h3>适合什么样的学生？</h3>
+      <p>希望在公立研究型大学中获得扎实理工科训练、同时控制留学成本的学生，可以重点研究石溪大学的相关专业与申请要求。</p>
+    `
+  },
+  {
+    id: 'canada-system',
+    path: ['大学类型与选校', '各国家/地区升学体系和要求', '北美', '加拿大'],
+    title: '加拿大升学体系与西蒙菲莎大学申请介绍',
+    grades: [10, 11, 12],
+    regions: ['加拿大'],
+    updated: '2026-12-01',
+    timeSensitive: true,
+    summary: '加拿大本科申请的基本逻辑，以及西蒙菲莎大学（SFU）的申请要点。',
+    points: [
+      '加拿大大学多为公立，按专业直接录取，申请时通常需要选择专业方向。',
+      '申请一般提交成绩单与语言成绩即可，部分专业有补充材料或面试。',
+      '西蒙菲莎大学（SFU）位于 BC 省，以 co-op 带薪实习项目著称。'
+    ],
+    tags: ['加拿大','西蒙菲莎','SFU','co-op','申请要求','学费'],
+    body: `
+      <p>加拿大大学以公立为主，本科申请相对直接：大多数学校不强制要求文书与推荐信，主要依据高中成绩与英语语言成绩录取，并按专业发放 offer。</p>
+      <h3>申请材料</h3>
+      <ul>
+        <li>高中成绩单（部分学校要求会考/高考成绩，需逐校确认）。</li>
+        <li>英语语言成绩（IELTS / TOEFL / Duolingo 等）。</li>
+        <li>部分竞争激烈的专业（如商科、工程、健康科学）有补充申请或视频面试。</li>
+      </ul>
+      <h3>西蒙菲莎大学（SFU）</h3>
+      <p>SFU 位于 BC 省温哥华地区，是加拿大综合性大学之一，其 co-op（带薪实习）项目覆盖面广，学生在读期间可积累多段工作经历。申请时需选择专业方向，各专业对高中课程（如数学、科学）有具体要求，请以学校官网为准。</p>
+    `
+  },
+  {
+    id: 'uk-system',
+    path: ['大学类型与选校', '各国家/地区升学体系和要求', '欧洲', '英国'],
+    title: '英国：UCAS 申请体系介绍',
+    grades: [10, 11, 12],
+    regions: ['英国'],
+    updated: '2026-12-01',
+    timeSensitive: true,
+    summary: 'UCAS 系统的使用方式、个人陈述与英本申请的时间节点。',
+    points: [
+      '英国本科通过 UCAS 系统统一申请，一次最多选择 5 个项目（牛剑与医学类有额外限制）。',
+      '牛津、剑桥不能同时申请，且牛剑与医学类专业的申请截止更早（通常在 10 月）。',
+      '个人陈述（Personal Statement）是核心材料，形式与题目要求以 UCAS 当年说明为准。'
+    ],
+    tags: ['英国','UCAS','个人陈述','PS','牛津','剑桥','申请时间','截止日期'],
+    body: `
+      <p>英国本科申请通过 UCAS（ Universities and Colleges Admissions Service）系统完成。你可以在一个申请中选择最多 5 个课程项目，但牛津与剑桥不能同时申请，且医学、兽医学等专业通常只能选 4 个。</p>
+      <h3>申请材料</h3>
+      <ul>
+        <li><strong>个人陈述</strong>：说明你为什么选择这个专业、做过哪些相关探索。近年 UCAS 对个人陈述的形式做过调整，请以 UCAS 官网当年的题目要求为准。</li>
+        <li><strong>学术成绩</strong>：A-Level、AP、IB 等课程成绩满足conditional offer 的要求。</li>
+        <li><strong>推荐信</strong>：由学校升学指导或学科老师提交。</li>
+        <li><strong>英语成绩</strong>：IELTS 等语言成绩达到课程要求。</li>
+      </ul>
+      <h3>时间节点</h3>
+      <p>牛剑与医学类专业的申请截止通常在 10 月中旬，其余多数课程在 1 月底截止。具体日期每年略有不同，请以 UCAS 官网公布为准。</p>
+    `
+  },
+  {
+    id: 'eu-system',
+    path: ['大学类型与选校', '各国家/地区升学体系和要求', '欧洲', '欧洲其他国家'],
+    title: '荷兰、德国与其他欧洲国家申请概览',
+    grades: [10, 11, 12],
+    regions: ['荷兰', '德国', '欧洲其他国家'],
+    updated: '2026-12-01',
+    timeSensitive: true,
+    summary: '英语授课本科项目的选择逻辑，以及荷兰、德国等国家的申请差异。',
+    points: [
+      '荷兰的英语授课本科项目较多，通过 Studielink 系统申请，部分项目有选拔程序或 Numerus Fixus。',
+      '德国公立大学多数本科为德语授课，英语授课项目相对有限，需确认语言与课程匹配度。',
+      '欧洲各国学费差异较大，荷兰、德国公立大学费用相对可控。'
+    ],
+    tags: ['荷兰','德国','欧洲','英语授课','Studielink','学费','申请'],
+    body: `
+      <p>欧洲大陆有不少英语授课的本科项目，学费相对英语国家更友好，但每个国家的申请系统与要求差异很大，需要逐国了解。</p>
+      <h3>荷兰</h3>
+      <p>荷兰大学的英语授课本科项目数量较多，申请通过 Studielink 全国系统提交。部分热门项目设有选拔（selection）或招生名额限制（Numerus Fixus），需提前确认项目要求与截止日期。</p>
+      <h3>德国</h3>
+      <p>德国公立大学免学费或学费极低，但多数本科项目为德语授课。英语授课项目集中在部分私立大学与国际项目，选择前请确认课程语言与入学要求。</p>
+      <h3>其他欧洲国家</h3>
+      <p>意大利、西班牙、法国、北欧等国也有英语授课项目，但名额与专业范围各异，建议结合专业方向逐一查询学校官网。</p>
+    `
+  },
+  {
+    id: 'au-nz-system',
+    path: ['大学类型与选校', '各国家/地区升学体系和要求', '澳洲'],
+    title: '澳大利亚与新西兰申请概览',
+    grades: [10, 11, 12],
+    regions: ['澳大利亚', '新西兰'],
+    updated: '2026-12-01',
+    timeSensitive: true,
+    summary: '澳新本科的申请方式、时间安排与语言要求。',
+    points: [
+      '澳大利亚与新西兰的大学多为公立，申请材料相对简洁，主要看高中成绩与语言成绩。',
+      '南半球学期与北半球相反，多数课程 2 月与 7 月两次开学。',
+      '部分专业（如医学、法律）有额外入学考试或面试。'
+    ],
+    tags: ['澳大利亚','新西兰','澳新','开学时间','申请要求','学费'],
+    body: `
+      <p>澳大利亚与新西兰的大学大多为公立大学，本科申请以高中成绩与英语成绩为主要依据，部分专业需要额外的入学考试或面试。</p>
+      <h3>时间安排</h3>
+      <p>南半球学年与北半球相反，多数课程每年有 2 月（第一学期）与 7 月（第二学期）两次入学机会，申请通常提前 6–12 个月开放。</p>
+      <h3>注意事项</h3>
+      <ul>
+        <li>确认课程是否接受国际学生及对应的英语分数要求。</li>
+        <li>医学、牙医、法律等专业通常有单独的入学考试（如 UCAT ANZ）或面试。</li>
+        <li>学费与生活费因城市而异，建议同时评估整体留学成本。</li>
+      </ul>
+    `
+  },
+  {
+    id: 'asia-system',
+    path: ['大学类型与选校', '各国家/地区升学体系和要求', '亚洲'],
+    title: '香港、日本、韩国与新加坡申请概览',
+    grades: [10, 11, 12],
+    regions: ['香港', '日本', '韩国', '新加坡'],
+    updated: '2026-12-01',
+    timeSensitive: true,
+    summary: '亚洲升学的主要路径：香港联招与独立申请、日本留学生考试、韩国与新加坡的英文项目。',
+    points: [
+      '香港高校可通过国际生渠道（如国际课程成绩 + 英语成绩）直接申请，部分学校另有面试。',
+      '日本本科多为日语授课，通常需参加留学生考试（EJU）与校内考；英语授课项目（G30/SGU）名额有限。',
+      '新加坡国立大学与南洋理工大学等以英语授课，接受国际课程成绩直接申请。'
+    ],
+    tags: ['香港','日本','韩国','新加坡','EJU','SGU','NUS','NTU','亚洲申请'],
+    body: `
+      <p>亚洲升学近年越来越受关注：地理近、文化适应成本低，且不少学校在国际排名中表现出色。但不同国家/地区的申请路径差异很大。</p>
+      <h3>香港</h3>
+      <p>香港的大学接受国际课程成绩（如 AP、A-Level、IB）加英语成绩直接申请，部分专业安排面试。各大高校有独立的申请系统，截止日期多在年初至春季。</p>
+      <h3>日本</h3>
+      <p>日语授课项目通常需要留学生考试（EJU）成绩与各校校内考；英语授课项目（如 SGU）名额较少，竞争激烈，需提前确认项目开放的专业范围。</p>
+      <h3>韩国</h3>
+      <p>韩国大学多数专业为韩语授课，需 TOPIK 成绩；部分学校开设英语授课的国际项目。</p>
+      <h3>新加坡</h3>
+      <p>新加坡国立大学（NUS）与南洋理工大学（NTU）以英语授课，接受各类国际课程成绩直接申请，竞争激烈，建议尽早规划标化与语言成绩。</p>
+    `
+  },
+  {
+    id: 'gpa',
+    path: ['语言和学术准备（GPA·AP·SAT）'],
+    title: 'GPA 是怎么算的？加权与成绩单说明',
+    grades: [9, 10, 11, 12],
+    regions: ['通用'],
+    updated: '2026-12-01',
+    timeSensitive: false,
+    summary: 'GPA、加权 GPA 与成绩单在申请中的作用。',
+    points: [
+      'GPA 是高中各科成绩的平均表现，是申请中权重最高的学术指标之一。',
+      '加权 GPA（Weighted GPA）会给高难度课程（如 AP、Honor）额外加分，不同学校算法不同。',
+      '申请时大学会同时参考成绩单上的课程难度与成绩趋势，而非只看一个数字。'
+    ],
+    tags: ['GPA','加权','成绩单','课程难度','学术准备'],
+    body: `
+      <p>GPA（Grade Point Average）是高中阶段各科成绩的平均值，是大学评估学术能力时最重要的依据之一。</p>
+      <h3>加权与未加权</h3>
+      <p>未加权 GPA（Unweighted）通常按 4.0 分制计算所有课程；加权 GPA（Weighted）则会给高难度课程（AP、Honor 等）额外加权，最高可超过 4.0。不同学校的算法不同，大学在审阅时会结合成绩单上的课程说明来理解。</p>
+      <h3>大学在看什么？</h3>
+      <ul>
+        <li>课程难度：是否在能力范围内选择了有挑战性的课程。</li>
+        <li>成绩趋势：成绩是否稳定或逐步提升。</li>
+        <li>核心科目表现：数学、英语、科学、社会科学等基础学科的成绩。</li>
+      </ul>
+      <p>与其追求"好看的 GPA"，不如在可承受的范围内选择合适的课程难度，并保持稳定的投入。</p>
+    `
+  },
+  {
+    id: 'ap',
+    path: ['语言和学术准备（GPA·AP·SAT）'],
+    title: 'AP 选课策略：怎么搭配更合理？',
+    grades: [9, 10, 11, 12],
+    regions: ['美国', '加拿大'],
+    updated: '2026-12-01',
+    timeSensitive: false,
+    summary: 'AP 课程的选择原则：兴趣、能力与专业方向的平衡。',
+    points: [
+      '选 AP 时优先考虑与未来专业方向相关的科目，而不是盲目追求数量。',
+      'AP 科目数量没有统一"标准答案"，量力而行、保持成绩比堆数量更重要。',
+      '部分大学接受 AP 成绩换学分，但政策因校而异，需查询目标院校的 AP 学分政策。'
+    ],
+    tags: ['AP','选课','课程难度','学分','换学分','学科'],
+    body: `
+      <p>AP（Advanced Placement）课程是美国大学理事会提供的大学水平课程，考试合格后部分大学可给予学分或跳过入门课程。</p>
+      <h3>选课三原则</h3>
+      <ol>
+        <li><strong>与专业方向相关</strong>：想读理工科，可以优先考虑微积分、物理、计算机等；人文社科方向可以关注英语、历史、经济、心理等。</li>
+        <li><strong>与能力匹配</strong>：AP 课程强度较大，盲目选太多可能影响整体成绩。</li>
+        <li><strong>与整体安排协调</strong>：11–12 年级还要兼顾标化、活动与申请，课程数量需要通盘考虑。</li>
+      </ol>
+      <h3>AP 换学分</h3>
+      <p>许多美国大学接受 4 分或 5 分的 AP 成绩换取学分，但每所学校的政策差异很大（包括接受哪些科目、最低分数要求），请在目标院校官网查询 "AP credit policy"。</p>
+    `
+  },
+  {
+    id: 'sat',
+    path: ['语言和学术准备（GPA·AP·SAT）'],
+    title: 'SAT / ACT 标化准备与政策说明',
+    grades: [10, 11, 12],
+    regions: ['美国', '加拿大', '香港', '新加坡'],
+    updated: '2026-12-01',
+    timeSensitive: true,
+    summary: '标化考试的作用、Test-Optional 政策与备考时间安排。',
+    points: [
+      'SAT 与 ACT 是美国本科申请的主要标化考试，二者被绝大多数学校同等接受。',
+      '近年多数美国大学实行 Test-Optional（可选提交）政策，但政策每年可能变化，需查目标院校官网。',
+      '建议在 11 年级完成首次考试，留出二刷或三刷的时间。'
+    ],
+    tags: ['SAT','ACT','标化','Test-Optional','考试时间','备考','送分'],
+    body: `
+      <p>SAT 与 ACT 是申请美国（以及部分其他地区）本科的重要标化考试。两者都被广泛接受，选择哪一个主要看个人适应度。</p>
+      <h3>Test-Optional 是什么？</h3>
+      <p>Test-Optional 指学校不强制要求提交标化成绩。但"可选"不等于"没用"：如果成绩有竞争力，提交通常仍然有帮助。各校政策每年可能调整，申请前务必查阅学校官网的 Standardized Testing Policy。</p>
+      <h3>时间安排建议</h3>
+      <ul>
+        <li>G10：熟悉考试结构，可先做一次诊断测试。</li>
+        <li>G11：完成首次正式考试，根据结果决定是否二刷。</li>
+        <li>G12 上学期：如仍有需要，最晚在早申截止前完成考试并送分。</li>
+      </ul>
+      <p>注意部分学校实行 "Score Choice" 或要求提交全部成绩，送分策略需提前确认。</p>
+    `
+  },
+  {
+    id: 'major-explore',
+    path: ['专业探索'],
+    title: '专业探索入门：如何找到想学的方向？',
+    grades: [9, 10, 11],
+    regions: ['通用'],
+    updated: '2026-12-01',
+    timeSensitive: false,
+    summary: '从兴趣、能力与真实体验出发，逐步缩小专业范围的方法。',
+    points: [
+      '专业探索可以从"我喜欢什么、我擅长什么、我想解决什么问题"三个问题入手。',
+      '通过课程、社团、项目、实习或与从业者交流来验证兴趣，而不是只凭想象。',
+      '申请时的专业选择不必是终身决定，很多大学允许入学后再换专业。'
+    ],
+    tags: ['专业','专业探索','兴趣','职业','选专业','方向'],
+    body: `
+      <p>"我以后想学什么？"是升学过程中最常见、也最难回答的问题。专业探索不是一次做完的决定，而是一个不断验证的过程。</p>
+      <h3>三个起点问题</h3>
+      <ul>
+        <li><strong>我喜欢什么？</strong>：哪些课题会让你愿意主动多花时间？</li>
+        <li><strong>我擅长什么？</strong>：哪些学科或技能你学得相对轻松、反馈好？</li>
+        <li><strong>我想解决什么问题？</strong>：哪些社会议题、行业或人群让你在意？</li>
+      </ul>
+      <h3>如何验证兴趣？</h3>
+      <p>选一门进阶课程、做一个独立项目、参加相关比赛或实习、访谈从业者、阅读该领域的入门书籍——这些真实体验比"想象中喜欢"更可靠。</p>
+      <h3>不确定也没关系</h3>
+      <p>美国等国家的大学通常允许入学后再确定专业（Undeclared / Undecided），英国等国家则要求申请时就选定方向。可以根据目标国家的制度灵活规划。</p>
+    `
+  },
+  {
+    id: 'activities',
+    path: ['成长与活动（活动·夏校·竞赛）'],
+    title: '活动规划：从兴趣到影响力',
+    grades: [9, 10, 11],
+    regions: ['通用'],
+    updated: '2026-12-01',
+    timeSensitive: false,
+    summary: '如何选择与经营活动，让兴趣积累成可讲述的故事。',
+    points: [
+      '活动贵在持续与深度：长期投入一件事，往往比参加十个一次性活动更有说服力。',
+      '好的活动通常体现主动性与影响力：从参与走向组织、创造或改变。',
+      '记录活动的细节（你的角色、投入时间、成果），为申请季的活动列表做准备。'
+    ],
+    tags: ['活动','课外活动','社团','公益','领导力','影响力','活动列表'],
+    body: `
+      <p>活动是申请中展现"你是谁"的重要窗口。与其追求活动数量，不如经营好 1–3 件真正投入的事。</p>
+      <h3>什么样的活动算"好活动"？</h3>
+      <ul>
+        <li><strong>持续性</strong>：长期投入（一学期以上）比一次性活动更能体现热情。</li>
+        <li><strong>主动性</strong>：从"参加者"变成"组织者"或"发起者"。</li>
+        <li><strong>影响力</strong>：对他人或社区产生了可描述的影响。</li>
+        <li><strong>真实性</strong>：与你的兴趣和专业方向有真实联系。</li>
+      </ul>
+      <h3>如何记录？</h3>
+      <p>建议从 9 年级开始用表格记录：活动名称、时间、角色、具体做了什么、成果与收获。申请季填写活动列表时，这些细节会让描述更具体有力。</p>
+    `
+  },
+  {
+    id: 'summer',
+    path: ['成长与活动（活动·夏校·竞赛）'],
+    title: '夏校、游学与中介：如何选择？',
+    grades: [9, 10, 11],
+    regions: ['通用'],
+    updated: '2026-12-01',
+    timeSensitive: true,
+    summary: '夏校与游学的价值判断，以及选择中介机构时的注意事项。',
+    points: [
+      '夏校的价值在于学术体验与专业探索，而非"名校光环"；选择时关注课程内容与师资。',
+      '游学项目需要区分"游玩"与"学习"，确认项目的实际安排与收获。',
+      '选择中介时应核实资质、合同条款与退费政策，并保留沟通记录。'
+    ],
+    tags: ['夏校','游学','中介','暑期项目','背景提升','申请机构'],
+    body: `
+      <p>夏校、游学与中介是家庭常见的三个"投入项"，但它们的实际价值差异很大，选择前需要做足功课。</p>
+      <h3>夏校怎么选？</h3>
+      <ul>
+        <li>看课程内容：是否为学分课程、是否由大学教师授课、是否有实质的学术要求。</li>
+        <li>看与目标方向的关系：一段与专业相关的夏校经历，比"名校头衔"更有用。</li>
+        <li>看时间与费用：夏季时间宝贵，需要权衡夏校与其他安排（标化、活动、休息）。</li>
+      </ul>
+      <h3>游学项目</h3>
+      <p>游学的核心是体验不同文化与环境，但要警惕"以游为主、学为辅"的项目。报名前确认行程安排、带队老师与安全保障。</p>
+      <h3>关于中介</h3>
+      <p>学校升学指导中心提供官方支持，如仍考虑校外中介，请务必核实机构资质、查看合同条款（尤其是退费政策），并注意：任何机构都无法保证录取结果。</p>
+    `,
+    media: { type: 'image', src: 'assets/summer.jpg', caption: '暑期项目是探索专业方向的好机会（示意图）' }
+  },
+  {
+    id: 'parents',
+    path: ['家长篇'],
+    title: '家长篇：如何支持孩子的升学之路',
+    grades: [9, 10, 11, 12],
+    regions: ['通用'],
+    updated: '2026-12-01',
+    timeSensitive: false,
+    summary: '家长在升学过程中可以扮演的角色：信息支持、情绪支持与边界感。',
+    points: [
+      '家长最有价值的支持是提供信息、资源与稳定的情绪环境，而不是替孩子做决定。',
+      '尊重孩子的兴趣与节奏，避免把自己的期待直接转化为选校清单。',
+      '与升学指导保持沟通，重要节点（选课、标化、申请季）提前了解时间安排。'
+    ],
+    tags: ['家长','父母','沟通','支持','家庭','升学'],
+    body: `
+      <p>升学是全家人的事，但主角始终是学生本人。家长如何找到恰当的位置，是很多家庭需要学习的功课。</p>
+      <h3>可以做的是</h3>
+      <ul>
+        <li><strong>信息支持</strong>：和孩子一起了解不同国家的升学体系、费用构成与时间安排。</li>
+        <li><strong>资源支持</strong>：在家庭预算范围内，为孩子的探索（夏校、标化、访校）提供支持。</li>
+        <li><strong>情绪支持</strong>：申请季压力大，稳定的家庭氛围比"盯进度"更有帮助。</li>
+        <li><strong>沟通协作</strong>：与升学指导老师保持联系，参加学校组织的升学说明会。</li>
+      </ul>
+      <h3>需要避免的是</h3>
+      <ul>
+        <li>把自己的期待直接变成孩子的选校清单。</li>
+        <li>用"别人家孩子"作为比较基准。</li>
+        <li>在申请季把焦虑传导给孩子，或在结果出来前反复打听。</li>
+      </ul>
+      <p>每个孩子的路径都不同。升学结果不是终点，找到适合的方向与持续成长的动力，才是更长久的目标。</p>
+    `
+  },
+  {
+    id: 'qa-ed-ea',
+    path: ['升学Q&A'],
+    title: 'Q&A：ED、EA、RD 到底有什么区别？',
+    grades: [11, 12],
+    regions: ['美国'],
+    updated: '2026-12-01',
+    timeSensitive: true,
+    summary: '美本申请三个批次的概念、约束力与适合人群。',
+    points: [
+      'ED 具有约束力：被录取必须入读，适合"非它不可"的第一志愿。',
+      'EA 不具约束力，可以同时申请多所，适合想早点拿到结果的学生。',
+      'RD 是常规批次，截止较晚、放榜较晚，适合需要更多时间准备材料的学生。'
+    ],
+    tags: ['ED','EA','RD','提前批','常规批','美本','Q&A','截止日期'],
+    body: `
+      <p>美本申请的批次选择会直接影响申请策略，理解三者的区别非常重要。</p>
+      <h3>ED（Early Decision）</h3>
+      <p>具有约束力的提前批：被录取后必须入读并撤回其他申请。通常只能申请一所学校的 ED。适合目标非常明确、且家庭能够承担学费的学生。</p>
+      <h3>EA（Early Action）</h3>
+      <p>不具约束力的提前批，可以同时申请多所学校，也可以同时申请一所 ED（需确认各校规则）。适合材料准备较早、希望提前拿到结果的学生。</p>
+      <h3>RD（Regular Decision）</h3>
+      <p>常规批次，截止日期通常在 1 月，放榜在 3–4 月。适合需要更多时间提升成绩或打磨文书的学生。</p>
+      <p>各校是否提供 ED/EA、截止日期与规则（如 Single-Choice EA）每年可能调整，请以学校官网为准。</p>
+    `
+  },
+  {
+    id: 'qa-recommendation',
+    path: ['升学Q&A'],
+    title: 'Q&A：推荐信应该怎么准备？',
+    grades: [10, 11, 12],
+    regions: ['通用'],
+    updated: '2026-12-01',
+    timeSensitive: false,
+    summary: '找谁写推荐信、什么时候开口、需要提供什么材料。',
+    points: [
+      '推荐人优先选择 11、12 年级、真正了解你的学科老师，而不是"头衔最大"的人。',
+      '提前 1–2 个月礼貌邀请，并提供你的简历、作品与课堂细节，帮助老师写出具体内容。',
+      '推荐信的核心是"具体的证据"：课堂表现、项目成果、成长轨迹。'
+    ],
+    tags: ['推荐信','推荐人','老师','申请材料','Q&A','邀请'],
+    body: `
+      <p>推荐信是申请材料中"别人眼中的你"，一封具体的推荐信往往比泛泛的赞美更有说服力。</p>
+      <h3>找谁写？</h3>
+      <ul>
+        <li>优先选择 11、12 年级、教过你较长时间或指导过你项目的学科老师。</li>
+        <li>美国大学通常要求 1 封升学指导推荐信 + 2 封学科老师推荐信（具体以学校要求为准）。</li>
+        <li>如果目标专业明确，尽量选择相关学科的老师。</li>
+      </ul>
+      <h3>什么时候开口？</h3>
+      <p>建议提前 1–2 个月（通常在 11 年级下学期末）礼貌询问老师是否愿意写推荐信，并给老师留出充足时间。</p>
+      <h3>需要提供什么？</h3>
+      <p>一份简短的个人简历、你在这门课上的亮点（项目、作文、课堂发言）、你的目标专业与选校清单——这些信息能帮助老师写出有细节的内容。</p>
+    `
+  }
+];
+
+/* ========== 首页时间线数据（G11/G12） ========== */
+const TIMELINE = [
+  {
+    term: 'G11 上学期',
+    items: [
+      { m: '1 月', t: '与升学指导沟通', d: '梳理目标与初步选校清单' },
+      { m: '3 月', t: '活动回顾', d: '整理 9–10 年级活动记录' },
+      { m: '4 月', t: '文书打磨', d: '完成主文书初稿' },
+      { m: '5 月', t: '探究大学与专业', d: '完成申请相关材料准备' },
+      { m: '6 月', t: '确定目标名单', d: 'Prepare Target' },
+      { m: '7 月', t: '暑期安排', d: '院校补录 / 背景提升活动' },
+      { m: '8 月', t: '申请通道开启', d: '注册申请系统账号' },
+      { m: '9 月', t: '进入 G12', d: '开学即进入申请季' }
+    ]
+  },
+  {
+    term: 'G12',
+    items: [
+      { m: '10 月', t: 'ED / EA 截止', d: '提前批提交，以院校官网为准', alt: true },
+      { m: '11 月', t: '提交大学申请', d: '滚动递交，补交语言成绩', alt: true },
+      { m: '12 月', t: '12.1', d: '部分早申结果公布', alt: true },
+      { m: '1 月', t: '常规批截止', d: 'RD 集中截止', alt: true },
+      { m: '3 月', t: 'Late March', d: '常规批结果陆续公布', alt: true },
+      { m: '5 月', t: 'May', d: '确认入读，办理后续手续', alt: true }
+    ]
+  }
+];
+
+/* ========== 首页「现在该做什么」G9/G10 ========== */
+const NOW_G9 = [
+  { title: '标化考试准备', desc: '了解 SAT/ACT 与语言考试安排', entry: 'sat' },
+  { title: '夏校、游学与中介', desc: '怎么选才不踩坑', entry: 'summer' },
+  { title: '选课', desc: 'AP 课程与难度搭配', entry: 'ap' },
+  { title: '活动', desc: '从兴趣到影响力', entry: 'activities' }
+];
+
+const REC_QUESTIONS = {
+  g9: [
+    'G9/G10 现在应该怎样规划升学路径？',
+    'AP 选课应该怎么搭配？',
+    '夏校和游学值得参加吗？',
+    '家长可以怎样支持我的升学？'
+  ],
+  g11: [
+    '26-27 申请季有哪些关键时间节点？',
+    'ED、EA、RD 有什么区别？',
+    '英国 UCAS 申请应该怎么准备？',
+    '推荐信应该找谁写？'
+  ]
+};
+
+/* =====================================================================
+   工具函数
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const state = {
+  band: localStorage.getItem('msa-band') || 'g9',
+  agentGrade: localStorage.getItem('msa-band') || '',
+  agentRegion: '通用',
+  messages: [],
+  libOpen: new Set(['大学类型与选校', '各国家/地区升学体系和要求'])
+};
+
+function setBand(band, rerender = true) {
+  state.band = band;
+  localStorage.setItem('msa-band', band);
+  $$('.grade-toggle button').forEach(b => b.classList.toggle('on', b.dataset.band === band));
+  if (rerender) render();
+}
+
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function gradeChips(grades) {
+  return grades.includes(9) && grades.includes(12)
+    ? '<span class="chip">G9–G12</span>'
+    : '<span class="chip">G' + grades[0] + (grades.length > 1 ? '–G' + grades[grades.length - 1] : '') + '</span>';
+}
+
+function entriesInBand(band) {
+  const gs = BAND_GRADES[band];
+  return LIBRARY.filter(e => e.grades.some(g => gs.includes(g)));
+}
+
+function entryById(id) { return LIBRARY.find(e => e.id === id); }
+
+/* =====================================================================
+   路由
+   ===================================================================== */
+function parseHash() {
+  const raw = location.hash.replace(/^#\/?/, '');
+  const [pathPart, queryPart] = raw.split('?');
+  const segs = pathPart.split('/').filter(Boolean);
+  return { segs, params: new URLSearchParams(queryPart || '') };
+}
+
+function route() {
+  const { segs, params } = parseHash();
+  const app = $('#app');
+  $$('.nav-links a').forEach(a => a.classList.remove('active'));
+  if (segs[0] === 'agent') {
+    $('[data-nav="agent"]').classList.add('active');
+    renderAgent(params);
+  } else if (segs[0] === 'library') {
+    $('[data-nav="library"]').classList.add('active');
+    renderLibrary(segs[1], params);
+  } else {
+    $('[data-nav="home"]').classList.add('active');
+    renderHome();
+  }
+  window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+}
+
+function render() { route(); }
+
+/* =====================================================================
+   视图：主页
+   ===================================================================== */
+function renderHome() {
+  const band = state.band;
+  const isG9 = band === 'g9';
+  const recs = entriesInBand(band).sort(() => Math.random() - .5).slice(0, 3);
+
+  const nowBlock = isG9
+    ? `<div class="topic-grid">${NOW_G9.map(t => {
+        const e = entryById(t.entry);
+        return `<a class="topic" href="#/library/${t.entry}">
+          <b>${t.title}</b><span>${t.desc}</span>
+          <span class="arrow">查看资料 →</span>
+        </a>`;
+      }).join('')}</div>`
+    : `<div class="tl-wrap">${TIMELINE.map(col => `
+        <div class="tl-col">
+          <h4>${col.term}</h4>
+          <div class="tl">${col.items.map(i => `
+            <div class="tl-item${i.alt ? ' alt' : ''}">
+              <span class="m">${i.m}</span><b>${i.t}</b><span>${i.d}</span>
+            </div>`).join('')}
+          </div>
+        </div>`).join('')}</div>
+        <p class="tl-note">时间线为 26–27 申请季参考，具体截止日期以院校官网与升学中心通知为准。
+          <a href="#/library/timeline-26-27" style="color:var(--red);font-weight:600">查看完整申请指南 →</a></p>`;
+
+  $('#app').innerHTML = `
+  <div class="view">
+    <div class="wrap hero">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Moonshot Academy · 升学指导中心</span>
+          <h1>升学路上，<br>下一步<em>做什么</em>？</h1>
+          <p class="lead">为探月学生与家长打造的升学资料库与 AI 助手。按你的年级查看当下重点，或直接向升学助手提问。</p>
+        </div>
+        <div class="hero-mark"><img src="assets/logo-mark.png" alt="探月学校校徽"></div>
+      </div>
+
+      <div class="grade-row">
+        <span class="label">我所在的年级：</span>
+        <div class="grade-toggle" role="group" aria-label="选择学段">
+          <button type="button" data-band="g9" class="${isG9 ? 'on' : ''}">G9/G10</button>
+          <button type="button" data-band="g11" class="${isG9 ? '' : 'on'}">G11/G12</button>
+        </div>
+      </div>
+
+      <form class="askbar" id="homeAskForm">
+        <input type="text" id="homeAskInput" placeholder="问问升学助手，例如：AP 选课应该怎么搭配？" aria-label="向升学助手提问">
+        <button type="submit">提问</button>
+      </form>
+    </div>
+
+    <div class="wrap">
+      <section class="block">
+        <div class="now-card">
+          <h3>现在该做什么</h3>
+          <p class="sub">${isG9 ? 'G9–G10：探索与积累的四年之初' : 'G11–G12：聚焦与申请的冲刺阶段'}</p>
+          ${nowBlock}
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="rec-card">
+          <div class="block-head" style="margin-bottom:14px">
+            <h2 style="font-size:20px">推荐内容</h2>
+            <a class="more" href="#/library">进入资料库 →</a>
+          </div>
+          <div class="rec-list">
+            ${recs.map(e => `
+              <a class="rec-item" href="#/library/${e.id}">
+                <span class="cat">${e.path[e.path.length - 1]}</span>
+                <b>${e.title}</b>
+                <span class="go">跳转阅读 →</span>
+              </a>`).join('')}
+          </div>
+        </div>
+      </section>
+
+      <div class="card contact-strip">
+        <div class="txt">
+          <b>需要一对一帮助？</b>
+          <p>升学助手不能替代你的升学老师，遇到个人情况请直接联系：</p>
+        </div>
+        <div class="contact-mails">
+          <a class="mail-chip" href="mailto:elenaliu@moonshotacademy.cn"><b>Elena 刘妮讴</b>elenaliu@moonshotacademy.cn · 9 年级</a>
+          <a class="mail-chip" href="mailto:viviwangwang@moonshotacademy.cn"><b>Vivi 王玮玮</b>viviwangwang@moonshotacademy.cn · 11 年级</a>
+        </div>
+      </div>
+    </div>
+  </div>`;
+
+  $$('#app .grade-toggle button').forEach(b =>
+    b.addEventListener('click', () => setBand(b.dataset.band)));
+  $('#homeAskForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const q = $('#homeAskInput').value.trim();
+    if (!q) return;
+    location.hash = '#/agent?q=' + encodeURIComponent(q);
+  });
+}
+
+/* =====================================================================
+   视图：资料库
+   ===================================================================== */
+function matchPath(e, catName, depth) {
+  // depth 从 1 开始：匹配条目 path 的前 depth 项
+  return e.path.slice(0, depth).join('/') === catName;
+}
+
+function buildTreeCounts() {
+  // 计算每个分类下的条目数
+  const counts = {};
+  const walk = (nodes, prefix) => {
+    nodes.forEach(n => {
+      const p = prefix.concat(n.name);
+      counts[p.join('/')] = LIBRARY.filter(e =>
+        e.path.length >= p.length && e.path.slice(0, p.length).join('/') === p.join('/')
+      ).length;
+      if (n.children) walk(n.children, p);
+    });
+  };
+  walk(CATS, []);
+  return counts;
+}
+
+function renderTree(activePath) {
+  const counts = buildTreeCounts();
+  const build = (nodes, prefix, depth) => nodes.map(n => {
+    const p = prefix.concat(n.name);
+    const key = p.join('/');
+    const hasKids = n.children && n.children.length;
+    const open = state.libOpen.has(key);
+    const on = activePath && activePath.join('/') === key;
+    return `<div>
+      <div class="tree-item row">
+        ${hasKids ? `<button type="button" class="tree-toggle ${open ? 'open' : ''}" data-tree="${esc(key)}" aria-label="展开${esc(n.name)}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+        </button>` : '<span style="width:26px;flex-shrink:0"></span>'}
+        <a class="tree-label ${on ? 'on' : ''}" href="#/library?cat=${encodeURIComponent(key)}">
+          <span>${esc(n.name)}</span><span class="cnt">${counts[key] || 0}</span>
+        </a>
+      </div>
+      ${hasKids ? `<div class="tree-children ${open ? 'open' : ''}">${build(n.children, p, depth + 1)}</div>` : ''}
+    </div>`;
+  }).join('');
+  return build(CATS, [], 1);
+}
+
+function renderLibrary(entryId, params) {
+  const app = $('#app');
+  const searchQ = (params.get('q') || '').trim();
+  const catParam = params.get('cat');
+  const activePath = catParam ? catParam.split('/') : null;
+
+  if (entryId) {
+    const e = entryById(entryId);
+    if (!e) { location.hash = '#/library'; return; }
+    renderEntry(e);
+    return;
+  }
+
+  // 列表：搜索优先，其次分类，否则全部
+  let list = LIBRARY.slice();
+  let title = '全部资料';
+  if (searchQ) {
+    const q = searchQ.toLowerCase();
+    list = list.filter(e =>
+      (e.title + e.summary + e.tags.join(' ') + e.path.join(' ')).toLowerCase().includes(q)
+    );
+    title = `搜索「${searchQ}」`;
+  } else if (activePath) {
+    list = list.filter(e =>
+      e.path.length >= activePath.length && e.path.slice(0, activePath.length).join('/') === activePath.join('/')
+    );
+    title = activePath[activePath.length - 1];
+  }
+
+  const crumbs = activePath
+    ? `<a href="#/">首页</a><span class="sep">/</span><a href="#/library">资料库</a>` +
+      activePath.map((seg, i) =>
+        `<span class="sep">/</span><a href="#/library?cat=${encodeURIComponent(activePath.slice(0, i + 1).join('/'))}">${esc(seg)}</a>`
+      ).join('')
+    : `<a href="#/">首页</a><span class="sep">/</span><a href="#/library">资料库</a>${searchQ ? `<span class="sep">/</span><span>搜索结果</span>` : ''}`;
+
+  app.innerHTML = `
+  <div class="view">
+    <div class="wrap page-head">
+      <span class="eyebrow">Library · 升学资料库</span>
+      <h1>${esc(title)}</h1>
+      <p>按分类浏览，或搜索关键词。资料由升学中心老师定期维护更新，内容涉及政策与截止日期时请以院校官网为准。</p>
+    </div>
+    <div class="wrap lib-layout">
+      <aside class="lib-side" aria-label="资料分类">
+        <div class="side-title">分类浏览</div>
+        <nav>${renderTree(activePath)}</nav>
+      </aside>
+      <div class="lib-main">
+        <div class="crumbs">${crumbs}</div>
+        <div class="lib-toolbar">
+          <label class="searchbox">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="libSearch" placeholder="搜索资料，如：UCAS、推荐信、夏校…" value="${esc(searchQ)}" aria-label="搜索资料库">
+          </label>
+          <span class="result-count">${list.length} 条资料</span>
+        </div>
+        ${list.length ? `<div class="entry-grid">${list.map(e => `
+          <a class="entry-card" href="#/library/${e.id}">
+            <span class="cat">${e.path.join(' / ')}</span>
+            <b>${e.title}</b>
+            <p>${e.summary}</p>
+            <div class="foot">${gradeChips(e.grades)}<span class="chip">${e.regions.slice(0, 2).join(' / ')}${e.regions.length > 2 ? ' 等' : ''}</span><span class="upd">更新 ${e.updated}</span></div>
+          </a>`).join('')}</div>`
+        : `<div class="empty-tip">没有找到相关资料。换个关键词试试，或直接<a href="#/agent" style="color:var(--red);font-weight:600">问问升学助手</a>。</div>`}
+      </div>
+    </div>
+  </div>`;
+
+  // 搜索（输入即跳转）
+  let timer;
+  $('#libSearch').addEventListener('input', e => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const v = e.target.value.trim();
+      const base = activePath ? '#/library?cat=' + encodeURIComponent(activePath.join('/')) : '#/library';
+      location.hash = v ? base + '&q=' + encodeURIComponent(v) : base;
+    }, 350);
+  });
+
+  // 树形展开/收起
+  $$('[data-tree]').forEach(btn => btn.addEventListener('click', () => {
+    const key = btn.dataset.tree;
+    if (state.libOpen.has(key)) state.libOpen.delete(key);
+    else state.libOpen.add(key);
+    renderLibrary(null, parseHash().params);
+  }));
+}
+
+function renderEntry(e) {
+  const related = LIBRARY.filter(x => x.id !== e.id && x.path[0] === e.path[0]).slice(0, 3);
+  const media = e.media ? `
+    <figure class="entry-media">
+      ${e.media.type === 'video'
+        ? `<video src="${e.media.src}" controls preload="metadata"></video>`
+        : `<img src="${e.media.src}" alt="${esc(e.media.caption || '')}">`}
+      ${e.media.caption ? `<figcaption>${esc(e.media.caption)}</figcaption>` : ''}
+    </figure>` : '';
+
+  $('#app').innerHTML = `
+  <div class="view">
+    <div class="wrap page-head" style="padding-bottom:16px">
+      <div class="crumbs" style="margin-bottom:10px">
+        <a href="#/">首页</a><span class="sep">/</span><a href="#/library">资料库</a>
+        ${e.path.map((seg, i) => `<span class="sep">/</span><a href="#/library?cat=${encodeURIComponent(e.path.slice(0, i + 1).join('/'))}">${esc(seg)}</a>`).join('')}
+      </div>
+    </div>
+    <div class="wrap" style="padding-bottom:60px">
+      <article class="entry">
+        <span class="eyebrow">${e.path[e.path.length - 1]}</span>
+        <h1>${e.title}</h1>
+        <div class="entry-meta">
+          ${gradeChips(e.grades)}
+          ${e.regions.map(r => `<span class="chip">${esc(r)}</span>`).join('')}
+          <span class="chip">更新于 ${e.updated}</span>
+          ${e.timeSensitive ? '<span class="chip" style="background:var(--pink);color:#8C3A32">含时效信息 · 以官网为准</span>' : ''}
+        </div>
+        ${media}
+        <div class="entry-body">${e.body}</div>
+        <div class="entry-cta">
+          <p><b>还有疑问？</b> 把这篇资料作为背景，直接向升学助手继续提问。</p>
+          <a class="btn btn-dark" href="#/agent?q=${encodeURIComponent('请介绍一下「' + e.title + '」')}">问升学助手 →</a>
+        </div>
+        ${related.length ? `<div class="related">
+          <h3>相关资料</h3>
+          ${related.map(r => `<a href="#/library/${r.id}">· ${r.title}</a>`).join('')}
+        </div>` : ''}
+      </article>
+    </div>
+  </div>`;
+}
+
+/* =====================================================================
+   视图：升学助手
+   ===================================================================== */
+function tokenize(str) {
+  const s = str.toLowerCase();
+  const tokens = [];
+  const ascii = s.match(/[a-z0-9]+/g) || [];
+  tokens.push(...ascii);
+  const cjk = s.replace(/[^\u4e00-\u9fa5]/g, '');
+  for (let i = 0; i < cjk.length - 1; i++) tokens.push(cjk.slice(i, i + 2));
+  return tokens;
+}
+
+function textOf(e) {
+  return [e.title, e.summary, e.points.join(' '), e.tags.join(' '), e.path.join(' '),
+    e.body.replace(/<[^>]+>/g, ' ')].join(' ');
+}
+
+const STOP_CHARS = '怎么应该可以吗呢的了是在有和与或请需要哪些一下怎样如何是否告诉介绍';
+const STOP_WORDS = new Set(['the', 'a', 'an', 'what', 'how', 'is', 'are']);
+
+function isStopToken(t) {
+  if (STOP_WORDS.has(t)) return true;
+  if (t.length === 2 && /[\u4e00-\u9fa5]{2}/.test(t)) {
+    if (STOP_CHARS.includes(t[0]) && STOP_CHARS.includes(t[1])) return true;
+    if (['怎么', '应该', '什么', '可以', '如何', '需要', '哪些', '一下', '怎样', '是否', '介绍', '告诉'].includes(t)) return true;
+  }
+  return false;
+}
+
+function retrieve(question, opts = {}) {
+  const qTokens = tokenize(question).filter(t => !isStopToken(t));
+  if (!qTokens.length) return [];
+  // 词频权重：越少出现在资料库中的词越有区分度（如 UCAS > 怎么/应该）
+  const DF = {};
+  LIBRARY.forEach(e => new Set(tokenize(textOf(e))).forEach(t => DF[t] = (DF[t] || 0) + 1));
+  const idf = t => Math.min(2.5, Math.log(1 + LIBRARY.length / (DF[t] || 1)));
+  const scored = LIBRARY.map(e => {
+    const eTokens = new Set(tokenize(textOf(e)));
+    const titleTokens = new Set(tokenize(e.title));
+    let score = 0;
+    qTokens.forEach(t => {
+      const w = idf(t);
+      if (eTokens.has(t)) score += w;
+      if (titleTokens.has(t)) score += w * 1.5;
+    });
+    // 国家匹配加权
+    if (opts.region && opts.region !== '通用' && e.regions.includes(opts.region)) score += 2;
+    // 学段适配加权
+    if (opts.band && e.grades.some(g => BAND_GRADES[opts.band].includes(g))) score += 1;
+    return { e, score };
+  }).filter(x => x.score >= 3).sort((a, b) => b.score - a.score);
+  return scored.slice(0, 2).map(x => x.e);
+}
+
+function contactBlock(gradeSetting) {
+  const lines = [];
+  if (!gradeSetting || gradeSetting === 'g9') {
+    lines.push(`<li><b>${CONTACTS.g9.name}</b>（${CONTACTS.g9.role}）：<a href="mailto:${CONTACTS.g9.mail}">${CONTACTS.g9.mail}</a></li>`);
+  }
+  if (!gradeSetting || gradeSetting === 'g11' || gradeSetting === 'g12') {
+    if (gradeSetting === 'g12') {
+      lines.push(`<li><b>12 年级学习者</b>：请直接联系你的升学老师。</li>`);
+    } else {
+      lines.push(`<li><b>${CONTACTS.g11.name}</b>（${CONTACTS.g11.role}）：<a href="mailto:${CONTACTS.g11.mail}">${CONTACTS.g11.mail}</a></li>`);
+    }
+    if (gradeSetting === 'g11') lines.push(`<li><b>12 年级学习者</b>：请直接联系你的升学老师。</li>`);
+  }
+  if (!gradeSetting) lines.push(`<li><b>12 年级学习者</b>：请直接联系你的升学老师。</li>`);
+  return `<p>如果需要针对个人情况的建议，可以直接联系升学指导：</p><ul>${lines.join('')}</ul>`;
+}
+
+function demoAnswer(question) {
+  const bandSetting = state.agentGrade || null;
+  const band = bandSetting === 'g12' ? 'g11' : bandSetting;
+  let hits = retrieve(question, { region: state.agentRegion !== '通用' ? state.agentRegion : null, band });
+
+  // 边界：诚信相关请求
+  if (/(代写|作弊|伪造|假成绩|篡改|黑客|入侵)/.test(question)) {
+    return {
+      type: 'refuse',
+      html: `<p>这类请求超出了升学助手的服务范围。学术诚信是申请中不可触碰的底线，任何伪造材料的行为都可能带来严重后果。</p>
+             <p>如果你在文书写作、时间管理或申请策略上需要帮助，我很乐意协助；个人情况请直接联系升学指导：</p>
+             <ul><li><b>${CONTACTS.g11.name}</b>：<a href="mailto:${CONTACTS.g11.mail}">${CONTACTS.g11.mail}</a></li><li><b>12 年级学习者</b>：请直接联系你的升学老师。</li></ul>`,
+      sources: []
+    };
+  }
+
+  if (!hits.length) {
+    hits = retrieve(question, {});
+  }
+  if (!hits.length) {
+    // 记录未解答问题，供老师补充内容
+    try {
+      const log = JSON.parse(localStorage.getItem('msa-unanswered') || '[]');
+      log.push({ q: question, ts: new Date().toISOString(), band: state.agentGrade || '未设置' });
+      localStorage.setItem('msa-unanswered', JSON.stringify(log.slice(-200)));
+    } catch (e) {}
+    return {
+      type: 'no-info',
+      html: `<p><b>资料库里暂时没有这方面的信息。</b>为了不误导你，我不会编造答案——这个问题已经被记录，升学中心的老师会用来补充资料库内容。</p>
+             <p>你可以换一种问法试试，或者直接联系升学指导：</p>
+             ${contactBlock(state.agentGrade)}`,
+      sources: []
+    };
+  }
+
+  const main = hits[0];
+  const extra = hits[1];
+  const points = main.points.map(p => `<li>${esc(p)}</li>`).join('');
+  let html = `<p>根据资料库中的《<span class="src-title">${esc(main.title)}</span>》，为你整理了以下要点：</p>
+    <ul>${points}</ul>`;
+  if (extra && extra.id !== main.id) {
+    html += `<p>另外，资料库中的《${esc(extra.title)}》也可能与你的问题相关，可以一并参考。</p>`;
+  }
+  const timeHit = hits.find(h => h.timeSensitive);
+  if (timeHit) {
+    html += `<div class="time-note">⏰ <b>时效信息提示</b>：以上截止日期、费用与政策适用于 2026–27 申请季，资料更新于 ${timeHit.updated}。请以院校官网发布的最新信息为准。</div>`;
+  }
+  html += `<p style="font-size:13px;color:var(--ink-3)">以上内容由资料库检索生成，仅供一般性参考，不构成个人升学建议。</p>`;
+  return { type: 'answer', html, sources: hits };
+}
+
+async function apiAnswer(question) {
+  const hits = retrieve(question, {});
+  const context = hits.map(h =>
+    `【${h.title}】（更新于 ${h.updated}${h.timeSensitive ? '，含时效信息' : ''}）\n${h.summary}\n要点：${h.points.join('；')}`
+  ).join('\n\n');
+  const sys = `你是探月学校升学指导中心的升学助手，面向学生与家长回答升学问题。
+规则：
+1. 只依据下面提供的资料库内容回答，不编造事实；
+2. 事实性回答必须注明来源条目名称；
+3. 资料库中没有答案时，明确说"资料库里没有这方面的信息"，不要猜测；
+4. 涉及截止日期、费用、政策时，注明适用年份并提醒以院校官网为准。
+
+资料库内容：
+${context || '（无匹配内容）'}`;
+  const res = await fetch(AI_CONFIG.baseUrl.replace(/\/$/, '') + '/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + AI_CONFIG.apiKey },
+    body: JSON.stringify({
+      model: AI_CONFIG.model,
+      messages: [{ role: 'system', content: sys }, { role: 'user', content: question }],
+      temperature: 0.3
+    })
+  });
+  const data = await res.json();
+  const text = data.choices?.[0]?.message?.content || '抱歉，AI 服务暂时没有返回结果，请稍后再试。';
+  return { type: 'answer', html: `<p>${esc(text).replace(/\n/g, '<br>')}</p>`, sources: hits };
+}
+
+function renderAgent(params) {
+  const q = params.get('q');
+  const bandLabel = state.agentGrade === 'g12' ? 'g11' : state.agentGrade;
+
+  $('#app').innerHTML = `
+  <div class="view">
+    <div class="wrap page-head">
+      <span class="eyebrow">AI Agent · 升学助手</span>
+      <h1>有什么想问的？</h1>
+      <p>基于升学中心资料库回答你的问题。你可以设置年级与目标国家获得更有针对性的回答，也可以直接跳过设置开始提问。</p>
+    </div>
+    <div class="wrap agent-layout">
+      <div class="chat-shell">
+        <div class="chat-head">
+          <img src="assets/logo-mark.png" alt="">
+          <div class="t"><b>升学助手</b><span>回答基于资料库，可点击来源跳转</span></div>
+          <span class="demo-badge">${AI_CONFIG.mode === 'api' ? 'AI 模式' : '演示模式'}</span>
+        </div>
+        <div class="chat-body" id="chatBody"></div>
+        <div class="chat-input">
+          <textarea id="chatText" rows="1" placeholder="输入你的问题，Enter 发送，Shift+Enter 换行" aria-label="输入问题"></textarea>
+          <button type="button" id="chatSend" aria-label="发送">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-11 11"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>
+          </button>
+        </div>
+        <p class="chat-disclaimer">AI 回答由资料库内容生成，仅供参考，不替代升学老师的一对一指导。</p>
+      </div>
+
+      <aside class="agent-side">
+        <div class="setting-card">
+          <h3>回答设置（可选）</h3>
+          <p class="hint">填写后回答会针对你的年级与目标国家；跳过则按通用情况回答。</p>
+          <div class="field">
+            <label for="setGrade">所在年级</label>
+            <select id="setGrade">
+              <option value="">不设置（通用回答）</option>
+              <option value="g9" ${state.agentGrade === 'g9' ? 'selected' : ''}>G9 / G10</option>
+              <option value="g11" ${state.agentGrade === 'g11' ? 'selected' : ''}>G11</option>
+              <option value="g12" ${state.agentGrade === 'g12' ? 'selected' : ''}>G12</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="setRegion">目标国家 / 地区</label>
+            <select id="setRegion">
+              <option value="通用">暂不确定 / 通用</option>
+              ${REGIONS.map(r => `<option ${state.agentRegion === r ? 'selected' : ''}>${r}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div class="setting-card">
+          <h3 style="margin-bottom:8px">联系升学老师</h3>
+          <div class="contact-mini">
+            <b>9 年级</b>：Elena 刘妮讴<br>
+            <a href="mailto:elenaliu@moonshotacademy.cn">elenaliu@moonshotacademy.cn</a><br>
+            <b>11 年级</b>：Vivi 王玮玮<br>
+            <a href="mailto:viviwangwang@moonshotacademy.cn">viviwangwang@moonshotacademy.cn</a><br>
+            <b>12 年级</b>：请联系你的升学老师
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>`;
+
+  // 设置联动
+  $('#setGrade').addEventListener('change', e => {
+    state.agentGrade = e.target.value;
+    localStorage.setItem('msa-agent-grade', e.target.value);
+  });
+  $('#setRegion').addEventListener('change', e => { state.agentRegion = e.target.value; });
+
+  // 自动调节输入框高度
+  const ta = $('#chatText');
+  ta.addEventListener('input', () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 120) + 'px'; });
+  ta.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendFromInput(); }
+  });
+  $('#chatSend').addEventListener('click', sendFromInput);
+
+  renderChat();
+
+  if (q) {
+    setTimeout(() => ask(q), 350);
+  }
+}
+
+function renderChat() {
+  const body = $('#chatBody');
+  if (!body) return;
+  if (!state.messages.length) {
+    const qs = REC_QUESTIONS[state.band] || REC_QUESTIONS.g9;
+    body.innerHTML = `
+      <div class="empty-chat">
+        <img src="assets/logo-mark.png" alt="">
+        <h3>你好，我是升学助手 👋</h3>
+        <p>我可以基于资料库回答升学问题。不确定问什么？试试这些：</p>
+        <div class="rec-qs">
+          ${qs.map(qq => `<button type="button" class="rec-q" data-q="${esc(qq)}">${esc(qq)}</button>`).join('')}
+        </div>
+      </div>`;
+    $$('.rec-q', body).forEach(b => b.addEventListener('click', () => ask(b.dataset.q)));
+    return;
+  }
+  body.innerHTML = state.messages.map(m => {
+    if (m.role === 'user') {
+      return `<div class="msg user"><div class="avatar">你</div><div class="bubble">${esc(m.text).replace(/\n/g, '<br>')}</div></div>`;
+    }
+    if (m.role === 'typing') {
+      return `<div class="msg bot"><div class="avatar">🎓</div><div class="bubble"><span class="typing"><i></i><i></i><i></i></span></div></div>`;
+    }
+    return `<div class="msg bot">
+      <div class="avatar">🎓</div>
+      <div class="bubble">
+        ${m.html}
+        ${m.sources && m.sources.length ? `<div class="src-list">📚 资料来源：${m.sources.map(s =>
+          `<a class="src-chip" href="#/library/${s.id}">《${esc(s.title)}》→</a>`).join('')}</div>` : ''}
+        <div class="fb-row">
+          <span>这个回答有帮助吗？</span>
+          <button type="button" class="fb-btn" data-fb="1" data-mid="${m.id}">👍 有用</button>
+          <button type="button" class="fb-btn" data-fb="0" data-mid="${m.id}">👎 没用</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  $$('.fb-btn', body).forEach(b => b.addEventListener('click', () => {
+    if (b.classList.contains('done')) return;
+    const helpful = b.dataset.fb === '1';
+    try {
+      const log = JSON.parse(localStorage.getItem('msa-feedback') || '[]');
+      const m = state.messages.find(x => x.id === b.dataset.mid);
+      log.push({ q: m?.question, helpful, sources: (m?.sources || []).map(s => s.id), ts: new Date().toISOString() });
+      localStorage.setItem('msa-feedback', JSON.stringify(log.slice(-300)));
+    } catch (e) {}
+    $$('.fb-btn', body).forEach(x => x.classList.remove('done'));
+    b.classList.add('done');
+    toast('感谢反馈，已记录 🙌');
+  }));
+  body.scrollTop = body.scrollHeight;
+}
+
+let msgSeq = 0;
+
+async function ask(question) {
+  if (!question.trim()) return;
+  state.messages.push({ id: ++msgSeq, role: 'user', text: question });
+  state.messages.push({ id: ++msgSeq, role: 'typing' });
+  renderChat();
+  const ta = $('#chatText');
+  if (ta) { ta.value = ''; ta.style.height = 'auto'; }
+
+  let answer;
+  try {
+    if (AI_CONFIG.mode === 'api' && AI_CONFIG.baseUrl && AI_CONFIG.apiKey) {
+      answer = await apiAnswer(question);
+    } else {
+      await new Promise(r => setTimeout(r, 650));
+      answer = demoAnswer(question);
+    }
+  } catch (err) {
+    answer = { type: 'error', html: '<p>AI 服务暂时不可用，请稍后再试，或直接联系你的升学老师。</p>', sources: [] };
+  }
+  state.messages = state.messages.filter(m => m.role !== 'typing');
+  state.messages.push({ id: ++msgSeq, role: 'bot', question, ...answer });
+  renderChat();
+}
+
+function sendFromInput() {
+  const ta = $('#chatText');
+  if (!ta) return;
+  const v = ta.value.trim();
+  if (!v) return;
+  ask(v);
+}
+
+/* =====================================================================
+   启动
+   ===================================================================== */
+window.addEventListener('hashchange', route);
+$$('.grade-toggle button').forEach(b => b.classList.toggle('on', b.dataset.band === state.band));
+document.addEventListener('click', e => {
+  const t = e.target.closest('.grade-toggle button');
+  if (t) setBand(t.dataset.band);
+});
+route();
+</script>
+</body>
+</html>
